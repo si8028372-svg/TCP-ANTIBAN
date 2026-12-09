@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Admin | JISAN X SAMI{% endblock %}{% block body %}
+<section class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> OWNER CONTROL CENTER</div><h1>Admin panel<span class="accent-dot">.</span></h1><p class="muted">Manage accounts and shared starter files.</p></div><a class="btn-ghost" href="/dashboard">← Dashboard</a></section>
+<section class="card section-card">
+  <div class="section-heading"><div><div class="eyebrow">STARTER LIBRARY</div><h2>Default files</h2><p class="muted">Shared starter files copied into new user workspaces.</p></div><span class="pill">{{default_files|length}} PY FILES</span></div>
+  <div class="info-panel">All files and folders inside <code>data/default_files</code> are copied to new accounts. Existing accounts receive missing files when they open Dashboard. Put your <code>Pb2</code> folder there on the server.</div>
+  <form method="post" action="/admin/default-files/upload" enctype="multipart/form-data" class="upload-panel"><div><strong>Upload Python files</strong><small>Select one or more .py files.</small></div><input type="file" name="files" accept=".py" multiple required><button class="btn-primary" type="submit">＋ Add files</button></form>
+  {% if default_files %}<div class="file-list">{% for f in default_files %}<div class="file-row"><span class="file-name"><span class="file-type">PY</span>{{f}}</span><span class="file-actions"><span class="muted">Shared default</span></span></div>{% endfor %}</div>{% else %}<div class="empty-state"><span>＋</span><strong>Default folder is empty</strong><p>Upload .py files above or place files in data/default_files.</p></div>{% endif %}
+</section>
+<section class="card section-card">
+  <div class="section-heading"><div><div class="eyebrow">ACCOUNT CONTROL</div><h2>User management</h2><p class="muted">Review registered accounts.</p></div><span class="pill">{{users|length}} ACCOUNTS</span></div>
+  {% for u in users %}<div class="file-row"><span class="file-name"><span class="avatar-mini">{{u.username[:1]|upper}}</span><span><strong>{{u.username}}</strong><small class="subline">ID #{{u.id}} · {{u.created_at}}</small></span>{% if u.is_admin %}<span class="role-tag">ADMIN</span>{% endif %}</span><span class="file-actions">{% if not u.is_admin %}<span class="muted">Account protected</span>{% endif %}</span></div>{% endfor %}
+</section>
+{% endblock %}

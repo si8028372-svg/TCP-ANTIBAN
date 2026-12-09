@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090d1b">
+  <meta name="description" content="JISAN X SAMI premium Python hosting control panel">
+  <title>{% block title %}TCP BOT | JISAN X SAMI{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">JX</span>
+      <span class="brand-copy">JISAN <b>×</b> SAMI<small>TCP BOT PANEL</small></span>
+    </a>
+    {% if session.get('uid') %}
+    <nav class="nav-links">
+      <a href="/dashboard">Dashboard</a><a href="/console">Console</a>
+      {% if current_user is defined and current_user and current_user.is_admin %}<a href="/admin">Admin</a>{% endif %}
+      <a class="nav-logout" href="/logout">Logout ↗</a>
+    </nav>
+    {% endif %}
+  </header>
+  <main class="page-shell">
+    {% with messages=get_flashed_messages() %}
+      {% if messages %}<div class="messages">{% for m in messages %}<p>{{m}}</p>{% endfor %}</div>{% endif %}
+    {% endwith %}
+    {% block body %}{% endblock %}
+  </main>
+  <footer class="site-footer"><span>JISAN × SAMI</span><span>BUILT FOR FAST WORKFLOWS · 2026</span></footer>
+</body>
+</html>

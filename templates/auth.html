@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Create account' if mode=='register' else 'Login' }} | JISAN X SAMI{% endblock %}
+{% block body %}
+<section class="auth-layout">
+  <div class="auth-visual">
+    <div class="visual-top"><span class="live-dot"></span> TCP BOT · SYSTEM ONLINE</div>
+    <div class="hero-art tcp-hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-title"><span>JX / SAMI PRESENTS</span><h1>TCP<br><em>BOT</em></h1><p>Fast and simple TCP bot control panel.</p></div>
+    </div>
+    <div class="feature-row"><span>01 / SIMPLE</span><span>02 / SMOOTH</span><span>03 / FAST</span></div>
+  </div>
+  <section class="auth-card card">
+    <div class="eyebrow"><span class="eyebrow-line"></span> SECURE ACCESS</div>
+    <h2>{{ 'Create your account' if mode=='register' else 'Welcome back' }}</h2>
+    <p class="muted">{{ 'Start your workspace in a few seconds.' if mode=='register' else 'Sign in to continue to your workspace.' }}</p>
+    <form method="post" class="form-stack">
+      <label for="username">Username</label>
+      <input id="username" name="username" required minlength="3" maxlength="24" autocomplete="username" placeholder="Enter username">
+      <label for="password">Password</label>
+      <input id="password" type="password" name="password" required minlength="{{10 if mode=='register' else 1}}" autocomplete="{{'new-password' if mode=='register' else 'current-password'}}" placeholder="Enter password">
+      <button class="btn-primary" type="submit">{{ 'Create account' if mode=='register' else 'Sign in' }} <span>↗</span></button>
+    </form>
+    <p class="auth-switch">{% if mode=='register' %}Already have an account? <a href="/login">Sign in</a>{% else %}New to JX / SAMI? <a href="/register">Create account</a>{% endif %}</p>
+    <div class="secure-note"><span>◇</span> Your workspace is private to your account.</div>
+  </section>
+</section>
+{% endblock %}

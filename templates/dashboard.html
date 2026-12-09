@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block title %}Dashboard | JISAN X SAMI{% endblock %}{% block body %}
+<section class="welcome-row">
+  <div><div class="eyebrow"><span class="eyebrow-line"></span> CONTROL CENTER</div><h1>Your workspace<span class="accent-dot">.</span></h1><p class="muted">Welcome back, <strong>{{user.username}}</strong>. Your projects are ready.</p></div>
+  <div class="welcome-actions">{% if user.is_admin %}<a class="btn-ghost" href="/admin">Admin panel ↗</a>{% endif %}<a class="btn-ghost" href="/console">Open console ↗</a></div>
+</section>
+<section class="stats-grid">
+  <article class="stat-card"><span class="stat-label">ACCOUNT</span><strong>{{user.username}}</strong><small>Personal workspace</small></article>
+  <article class="stat-card"><span class="stat-label">SERVER STATUS</span><strong class="{{'status-live' if server and server.status=='RUNNING' else 'status-idle'}}">{{server.status if server else 'STOPPED'}}</strong><small>{{'Process is active' if server and server.status=='RUNNING' else 'Ready when you are'}}</small></article>
+  <article class="stat-card"><span class="stat-label">PROJECT FILES</span><strong>{{files|length}}</strong><small>Files in your workspace</small></article>
+</section>
+<section class="card section-card">
+  <div class="section-heading"><div><div class="eyebrow">RUNTIME</div><h2>Server manager</h2><p class="muted">Control your main.py process.</p></div><span class="pill"><span class="live-dot"></span> PYTHON RUNTIME</span></div>
+  <div class="runtime-actions">
+    <form action="/start" method="post"><button class="btn-primary" {% if 'main.py' not in files %}disabled{% endif %}>▶ Start main.py</button></form>
+    <form action="/stop" method="post"><button class="btn-ghost">■ Stop</button></form>
+    <form action="/restart" method="post"><button class="btn-ghost">↻ Restart</button></form>
+    <a class="btn-ghost" href="/console">Terminal ↗</a>
+  </div>
+  {% if 'main.py' in files %}<div class="inline-note"><span>✦</span> Need to change bot credentials? <a href="/credentials">Edit main.py UID / Password →</a></div>{% else %}<div class="inline-note">Add <strong>main.py</strong> to your account files to enable Start.</div>{% endif %}
+</section>
+<section class="card section-card">
+  <div class="section-heading"><div><div class="eyebrow">YOUR WORKSPACE</div><h2>File manager</h2><p class="muted">Organize your scripts and project folders.</p></div><span class="pill">{{files|length}} FILES · {{folders|length}} FOLDERS</span></div>
+  <div class="tool-row">
+    <form action="/folder/create" method="post" class="compact-form"><input name="name" placeholder="New folder name" required maxlength="64"><button class="btn-ghost" type="submit">＋ Folder</button></form>
+    <form action="/zip/create" method="post" class="compact-form"><input name="items" placeholder="File/folder name to ZIP" required><button class="btn-ghost" type="submit">Create ZIP</button></form>
+  </div>
+  {% if folders %}<h3 class="list-subtitle">Folders</h3><div class="file-list">{% for f in folders %}<div class="file-row"><span class="file-name"><span class="file-type folder-type">DIR</span>{{f}}</span><span class="file-actions"><a href="/folder/{{f}}">Open</a></span></div>{% endfor %}</div>{% endif %}
+  <h3 class="list-subtitle">Files</h3>
+  {% if files %}<div class="file-list">{% for f in files %}<div class="file-row"><span class="file-name"><span class="file-type">FILE</span>{{f}}</span><span class="file-actions">{% if user.is_admin %}<a href="/file/{{f}}">View</a>{% endif %}{% if f.endswith('.zip') %}<form method="post" action="/zip/extract/{{f}}"><button class="text-button" type="submit">Extract</button></form>{% endif %}</span></div>{% endfor %}</div>{% else %}<div class="empty-state"><span>⌁</span><strong>No files yet</strong><p>Your default files will appear here when available.</p></div>{% endif %}
+</section>
+{% endblock %}
